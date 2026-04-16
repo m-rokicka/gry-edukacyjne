@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Daily Routine Games</title>
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(120deg, #89f7fe, #66a6ff);
+    text-align: center;
+    color: #333;
+}
+
+h1 {
+    color: white;
+}
+
+.game {
+    background: white;
+    padding: 15px;
+    margin: 20px auto;
+    border-radius: 15px;
+    width: 80%;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+button {
+    padding: 10px;
+    margin: 5px;
+    border: none;
+    border-radius: 10px;
+    background: #ffcc00;
+    cursor: pointer;
+}
+
+input {
+    padding: 8px;
+    margin: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 Daily Routine Games 🎮</h1>
+
+<!-- 1. Dopasowanie -->
+<div class="game">
+<h2>🔗 Match</h2>
+<p>get up → <button onclick="check1('c')">wstawać</button>
+<button onclick="check1('x')">jeść</button></p>
+
+<p>go to bed → <button onclick="check2('a')">iść spać</button>
+<button onclick="check2('x')">iść do szkoły</button></p>
+
+<p id="result1"></p>
+</div>
+
+<!-- 2. Memory (proste) -->
+<div class="game">
+<h2>🧠 Memory</h2>
+<button onclick="alert('get up = wstawać')">get up</button>
+<button onclick="alert('go to school = iść do szkoły')">go to school</button>
+</div>
+
+<!-- 3. Uzupełnianie -->
+<div class="game">
+<h2>✏️ Fill in</h2>
+<p>I get up ___ 7</p>
+<input id="q1">
+<button onclick="checkFill()">Check</button>
+<p id="fillResult"></p>
+</div>
+
+<!-- 4. Quiz -->
+<div class="game">
+<h2>❓ Quiz</h2>
+<p>7:30 = ?</p>
+<button onclick="quiz('a')">half past seven</button>
+<button onclick="quiz('b')">quarter to seven</button>
+<p id="quizResult"></p>
+</div>
+
+<!-- 5. Układanie zdania -->
+<div class="game">
+<h2>🧩 Sentence</h2>
+<p>I / go / school / 8</p>
+<input id="sentence">
+<button onclick="checkSentence()">Check</button>
+<p id="sentenceResult"></p>
+</div>
+
+<!-- 6. Krzyżówka (mini) -->
+<div class="game">
+<h2>🔤 Mini Crossword</h2>
+<p>„wstawać” = ?</p>
+<input id="cross">
+<button onclick="checkCross()">Check</button>
+<p id="crossResult"></p>
+</div>
+
+<script>
+function check1(ans){
+    document.getElementById("result1").innerHTML = 
+    ans === 'c' ? "✅ Correct!" : "❌ Try again!";
+}
+
+function check2(ans){
+    document.getElementById("result1").innerHTML = 
+    ans === 'a' ? "✅ Correct!" : "❌ Try again!";
+}
+
+function checkFill(){
+    let val = document.getElementById("q1").value;
+    document.getElementById("fillResult").innerHTML =
+    val === "at" ? "✅ Good!" : "❌ Use AT!";
+}
+
+function quiz(ans){
+    document.getElementById("quizResult").innerHTML =
+    ans === 'a' ? "✅ Correct!" : "❌ Wrong!";
+}
+
+function checkSentence(){
+    let val = document.getElementById("sentence").value.toLowerCase();
+    document.getElementById("sentenceResult").innerHTML =
+    val.includes("i go to school at 8") ? "✅ Perfect!" : "❌ Try again!";
+}
+
+function checkCross(){
+    let val = document.getElementById("cross").value;
+    document.getElementById("crossResult").innerHTML =
+    val === "get up" ? "✅ Correct!" : "❌ Wrong!";
+}
+</script>
+
+</body>
+</html>
